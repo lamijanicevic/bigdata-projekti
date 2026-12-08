@@ -25,7 +25,7 @@ Mašina na kojoj je testirano ima 8 GB RAM-a i 4 jezgra, pa je memorija podešen
 
 ## Projekat 1
 
-Dataset: Srbija iz Geofabrik ekstrakata `europe/serbia` i `europe/kosovo` (Geofabrik Kosovo i Metohiju daje kao poseban fajl, pa `preprocess_osm.py` čita oba u iste tabele i svaki element na granici upisuje jednom). `preprocess_osm.py` ga prebacuje u tri CSV fajla: `pois.csv`, `roads.csv` i `buildings.csv`. Ako je ukupno manje od ~1GB, `augment.py` dodaje sintetičke redove (imaju negativan id).
+Dataset: OpenStreetMap karta Srbije sa Geofabrik servera. `preprocess_osm.py` čita Geofabrik `.osm.pbf` fajlove u iste tabele i svaki element upisuje jednom. `preprocess_osm.py` ga prebacuje u tri CSV fajla: `pois.csv`, `roads.csv` i `buildings.csv`. Ako je ukupno manje od ~1GB, `augment.py` dodaje sintetičke redove (imaju negativan id).
 
 ```bash
 bash project1/prepare_data.sh

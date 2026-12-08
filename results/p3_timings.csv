@@ -1,11 +1,22 @@
 time,phase,task,model,tag,executors,rows,seconds
-2026-12-08T21:11:26,train,regression,rf,1 worker,1,40190,48.56
-2026-12-08T21:11:26,train,regression,gbt,1 worker,1,40190,54.65
-2026-12-08T21:16:14,train,classification,rf,1 worker,1,269189,80.18
-2026-12-08T21:16:14,train,classification,gbt,1 worker,1,269189,64.02
-2026-12-08T21:20:09,predict,classification,"rf,gbt",1 worker,1,256540,8.53
 2026-12-08T21:21:56,train,regression,rf,3 worker,3,40190,39.86
 2026-12-08T21:21:56,train,regression,gbt,3 worker,3,40190,44.58
 2026-12-08T21:25:21,train,classification,rf,3 worker,3,269189,65.69
 2026-12-08T21:25:21,train,classification,gbt,3 worker,3,269189,65.26
 2026-12-08T21:29:43,predict,classification,"rf,gbt",3 worker,3,256540,9.64
+2026-12-08T21:30:58,train,regression,rf,2 worker,2,40190,29.65
+2026-12-08T21:30:58,train,regression,gbt,2 worker,2,40190,44.48
+2026-12-08T21:33:29,train,classification,rf,2 worker,2,269189,49.21
+2026-12-08T21:33:29,train,classification,gbt,2 worker,2,269189,68.64
+2026-12-08T21:37:42,predict,classification,"rf,gbt",2 worker,2,256540,12.05
+2026-12-08T21:38:47,predict,regression,"rf,gbt",2 worker,2,38405,4.42
+2026-12-08T21:39:37,predict,regression,"rf,gbt",2 worker,2,13737,2.86
+2026-12-08T21:40:37,predict,regression,"rf,gbt",2 worker,2,1498,4.55
+2026-12-08T21:41:36,predict,regression,"rf,gbt",2 worker,2,30,4.75
+2026-12-08T21:42:30,predict,regression,"rf,gbt",Novi Pazar,2,2201,2.76
+2026-12-08T21:44:03,predict,regression,"rf,gbt",Novi Pazar,2,55,4.62
+2026-12-08T21:57:07,train,regression,rf,1 worker,1,40190,25.1
+2026-12-08T21:57:07,train,regression,gbt,1 worker,1,40190,34.27
+2026-12-08T21:59:26,train,classification,rf,1 worker,1,269189,46.33
+2026-12-08T21:59:26,train,classification,gbt,1 worker,1,269189,56.34
+2026-12-08T22:02:24,predict,classification,"rf,gbt",1 worker,1,256540,7.28

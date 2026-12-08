@@ -9,3 +9,15 @@ time,engine,tag,executors,dataset,cmd,args,seconds,result_rows
 2026-12-08T20:41:13,python,standalone,0,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",5.224,2101
 2026-12-08T20:41:15,python,standalone,0,pois,filter,where=category=amenity bbox=None count_by=type sort=None,0.382,165
 2026-12-08T20:41:41,python,standalone,0,roads,filter,"where=None bbox=20.35,44.75,20.55,44.87 count_by=None sort=length_m",24.133,518751
+2026-12-08T21:50:50,spark,2 worker,2,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",23.515,4
+2026-12-08T21:51:32,spark,2 worker,2,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",33.162,2101
+2026-12-08T21:51:59,spark,2 worker,2,pois,filter,where=category=amenity bbox=None count_by=type sort=None,17.792,165
+2026-12-08T21:52:44,spark,2 worker,2,roads,filter,"where=None bbox=20.35,44.75,20.55,44.87 count_by=None sort=length_m",36.108,518751
+2026-12-08T21:53:41,spark,3 worker,3,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",31.258,4
+2026-12-08T21:54:31,spark,3 worker,3,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",41.133,2101
+2026-12-08T21:55:02,spark,3 worker,3,pois,filter,where=category=amenity bbox=None count_by=type sort=None,21.202,165
+2026-12-08T21:56:04,spark,3 worker,3,roads,filter,"where=None bbox=20.35,44.75,20.55,44.87 count_by=None sort=length_m",51.776,518751
+2026-12-08T22:03:18,spark,1 worker,1,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",21.797,4
+2026-12-08T22:03:58,spark,1 worker,1,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",31.383,2101
+2026-12-08T22:04:20,spark,1 worker,1,pois,filter,where=category=amenity bbox=None count_by=type sort=None,13.884,165
+2026-12-08T22:05:01,spark,1 worker,1,roads,filter,"where=None bbox=20.35,44.75,20.55,44.87 count_by=None sort=length_m",33.562,518751

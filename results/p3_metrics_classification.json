@@ -3,7 +3,7 @@
   "train_rows": 269189,
   "test_rows": 115523,
   "train_pct": 60,
-  "time": "2026-12-08T21:25:21",
+  "time": "2026-12-08T21:59:26",
   "models": {
     "rf": {
       "path": "hdfs://namenode:9000/models/classification/rf",
@@ -35,8 +35,8 @@
           "true=0_pred=0": 96452
         }
       },
-      "train_seconds": 65.69,
-      "eval_seconds": 12.11,
+      "train_seconds": 46.33,
+      "eval_seconds": 6.4,
       "feature_importance": [
         [
           "lanes_f",
@@ -152,8 +152,8 @@
           "true=0_pred=0": 96074
         }
       },
-      "train_seconds": 65.26,
-      "eval_seconds": 4.93,
+      "train_seconds": 56.34,
+      "eval_seconds": 4.09,
       "feature_importance": [
         [
           "lanes_f",
