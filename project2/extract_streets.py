@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Iz OSM isečka grada izdvaja ulice kao GeoJSON, da mapa ima podlogu i bez interneta.
-
-Folium mapa inače vuče podlogu sa OpenStreetMap servera, a oni ne služe stranice
-otvorene direktno sa diska (file://). Sa ovim slojem ulice se vide uvek.
-
-    python3 project2/extract_streets.py data/sumo/work/novipazar_bbox.osm.xml data/sumo/streets.geojson
-"""
 
 import json
 import sys

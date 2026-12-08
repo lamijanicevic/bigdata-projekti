@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Grafici i mapa rezultata predikcije."""
 
 import argparse
 import glob

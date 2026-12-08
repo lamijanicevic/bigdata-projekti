@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Konverzija Geofabrik .osm.pbf fajlova u CSV (pois, roads, buildings).
-
-Može da primi više fajlova koji se upisuju u iste tabele. Tako se Srbija pravi od dva
-Geofabrik ekstrakta: europe/serbia i europe/kosovo (Geofabrik Kosovo i Metohiju daje kao
-poseban fajl). Elementi na granici postoje u oba fajla, pa se svaki id upisuje samo jednom.
-"""
 
 import argparse
 import csv
@@ -29,7 +23,6 @@ BUILDING_COLS = ["id", "building", "levels", "height", "area_m2", "n_nodes", "la
 NUM_RE = re.compile(r"^\s*(\d+(?:[.,]\d+)?)")
 EARTH_R = 6371008.8
 
-# Implicitna ograničenja po Zakonu o bezbednosti saobraćaja (OSM wiki: Default speed limits, RS)
 MAXSPEED_ZONES = {"RS:urban": 50, "RS:rural": 80, "RS:trunk": 100, "RS:motorway": 130,
                   "RS:living_street": 10}
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 3 - trening RF i GBT modela i čuvanje na HDFS."""
 
 import argparse
 import csv

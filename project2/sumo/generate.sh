@@ -22,7 +22,6 @@ if [ ! -f "${CITY}_bbox.osm.xml" ]; then
   echo ">> 1) OSM mapa za bbox $BBOX"
   python3 "$TOOLS/osmGet.py" --bbox "$BBOX" --prefix "$CITY" || true
   if [ ! -s "${CITY}_bbox.osm.xml" ]; then
-    # OSM API ponekad odbija veće bbox-ove; Overpass vraća isti XML (putevi + njihovi čvorovi)
     echo ">> osmGet nije uspeo, preuzimam preko Overpass API-ja"
     IFS=, read -r W S E N <<< "$BBOX"
     curl -sS --fail -A "bigdata-student-project" -o "${CITY}_bbox.osm.xml" \

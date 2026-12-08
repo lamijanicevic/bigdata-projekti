@@ -3,7 +3,6 @@ set -uo pipefail
 WORKERS="${1:-1 2 3}"
 REPEAT="${REPEAT:-3}"
 mkdir -p results
-# na 8 GB RAM-a ne mogu istovremeno Spark i Flink
 docker compose stop flink-taskmanager flink-jobmanager kafka >/dev/null 2>&1 || true
 
 QUERIES=(

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 1 - Spark aplikacija za filtriranje, prebrojavanje i statistiku nad OSM podacima."""
 
 import argparse
 import csv

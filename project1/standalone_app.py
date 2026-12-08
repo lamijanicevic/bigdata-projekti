@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 1 - ista analiza kao spark_app.py, ali u pandas-u (za poređenje performansi)."""
 
 import argparse
 import csv
@@ -35,7 +34,6 @@ def filter_chunk(df, a):
         if op in ("=", "!="):
             vals = val.split("|")
             if pd.api.types.is_numeric_dtype(df[col]):
-                # kolone sa praznim poljima pandas cita kao float, pa bi "50" != "50.0"
                 m = df[col].isin(pd.to_numeric(pd.Series(vals), errors="coerce").dropna())
             else:
                 m = df[col].astype("string").isin(vals)
@@ -97,7 +95,7 @@ def run(a):
 
     attrs = [x.strip() for x in a.attrs.split(",")]
     partials = []
-    values = []  # za medijanu su potrebne same vrednosti, ne moze iz parcijalnih suma
+    values = []
     for c in reader:
         c = filter_chunk(c, a)
         if a.group_by:

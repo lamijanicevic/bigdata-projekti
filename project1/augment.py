@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Dopuna skupa podataka sintetičkim redovima do zadate veličine."""
 
 import argparse
 import os
@@ -31,7 +30,7 @@ def main():
             if chunk.empty:
                 continue
             n = len(chunk)
-            chunk["id"] = -(chunk["id"].abs() * 1000 + rnd)  # do 999 rundi bez sudara id-eva
+            chunk["id"] = -(chunk["id"].abs() * 1000 + rnd)
             chunk["lat"] = (chunk["lat"] + rng.normal(0, 0.002, n)).round(7)
             chunk["lon"] = (chunk["lon"] + rng.normal(0, 0.002, n)).round(7)
             for col, rel in NOISE_COLS.items():

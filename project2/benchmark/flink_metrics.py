@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Metrike Flink posla preko REST API-ja."""
 
 import argparse
 import csv

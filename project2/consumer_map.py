@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Čita rezultate analize sa Kafke i crta Folium mapu."""
 
 import argparse
 import json
@@ -17,8 +16,6 @@ def draw(latest, a):
     if not pts:
         return
     center = [sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)]
-    # Podloga: ulice iz OSM isečka (rade i kad se mapa otvori direktno sa diska).
-    # OpenStreetMap pločice ostaju kao dodatni sloj; one rade samo preko web servera.
     m = folium.Map(location=center, zoom_start=14, tiles=None)
     m.get_root().header.add_child(folium.Element("<style>.leaflet-container{background:#F4F2F8}</style>"))
     folium.TileLayer("OpenStreetMap", name="OSM karta (samo preko servera)", overlay=True, show=False).add_to(m)

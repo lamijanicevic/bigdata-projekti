@@ -5,7 +5,6 @@ NAME="$(basename "$REGION")"
 TARGET_MB="${TARGET_MB:-1000}"
 
 mkdir -p data/osm
-# Srbija = Geofabrik europe/serbia + europe/kosovo (Kosovo i Metohija su tamo poseban fajl)
 PBFS=()
 for R in "$REGION" europe/kosovo; do
   N="$(basename "$R")"

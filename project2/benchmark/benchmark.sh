@@ -9,7 +9,7 @@ SUFFIX="$(date +%H%M%S)"
 FCD="bench-fcd-$SUFFIX"; EM="bench-emission-$SUFFIX"
 
 docker compose up -d kafka namenode datanode spark-master flink-jobmanager
-docker compose up -d --scale flink-taskmanager=0 flink-taskmanager  # Flink ne radi dok se meri Spark
+docker compose up -d --scale flink-taskmanager=0 flink-taskmanager
 sleep 10
 
 echo ">> Punim Kafka topic-e ($N slogova)"

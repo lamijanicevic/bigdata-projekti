@@ -1,4 +1,3 @@
-"""Priprema podataka i feature-a za Projekat 3."""
 
 from pyspark.ml import Pipeline
 from pyspark.ml.feature import OneHotEncoder, StringIndexer, VectorAssembler
@@ -37,8 +36,6 @@ def bucket_col():
 
 
 def prepare(df, task):
-    # Sinteticki redovi (negativan id) su kopije pravih puteva sa malo pomerenim koordinatama.
-    # Da ostanu, kopija bi mogla da zavrsi u test skupu dok je original u treningu.
     df = df.filter(F.col("id") > 0)
     df = df.filter(F.col("highway").isin(VEHICLE_HW)).filter(F.col("length_m") > 0)
     df = (df.fillna({"oneway": 0, "lit": 0, "bridge": 0, "tunnel": 0, "surface": "unknown"})

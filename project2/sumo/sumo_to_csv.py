@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""SUMO FCD / emission XML -> CSV."""
 
 import argparse
 import csv

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Preuzimanje značajnih objekata u gradu sa OSM-a (Overpass API)."""
 
 import argparse
 import csv

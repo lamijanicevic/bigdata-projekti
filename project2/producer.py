@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Čita CSV slog po slog i šalje poruke na Kafka topic."""
 
 import argparse
 import csv

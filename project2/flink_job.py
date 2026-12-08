@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 2 - ista analiza u Flink-u (PyFlink Table API)."""
 
 import argparse
 import csv

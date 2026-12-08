@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 2 - Spark Structured Streaming analiza zagađenja i saobraćaja."""
 
 import argparse
 import csv

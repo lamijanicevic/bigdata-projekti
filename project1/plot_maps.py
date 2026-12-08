@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 1 - dve mape Srbije iz podataka: mreža puteva i gustina zgrada po ćelijama.
-
-Mapa puteva crta centar svakog pravog puta iz roads.csv.
-Toplotna mapa crta rezultat komande:
-  spark_app.py --dataset buildings --out <dir> stats --attrs levels,area_m2 --group-by grid
-"""
 
 import argparse
 import glob

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Projekat 3 - predikcija nad podacima koji nisu korišćeni za trening."""
 
 import argparse
 import csv

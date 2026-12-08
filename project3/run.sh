@@ -6,7 +6,6 @@ SAMPLE="${SAMPLE:-1.0}"
 BBOX_BG="20.35,44.75,20.55,44.87"
 BBOX_NS="19.78,45.22,19.90,45.29"
 mkdir -p results
-# na 8 GB RAM-a ne mogu istovremeno Spark i Flink
 docker compose stop flink-taskmanager flink-jobmanager kafka >/dev/null 2>&1 || true
 
 SUBMIT="spark-submit --master spark://spark-master:7077 --executor-memory 768m --driver-memory 1g \
