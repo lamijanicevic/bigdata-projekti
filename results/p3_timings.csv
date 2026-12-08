@@ -1,0 +1,11 @@
+time,phase,task,model,tag,executors,rows,seconds
+2026-12-08T21:11:26,train,regression,rf,1 worker,1,40190,48.56
+2026-12-08T21:11:26,train,regression,gbt,1 worker,1,40190,54.65
+2026-12-08T21:16:14,train,classification,rf,1 worker,1,269189,80.18
+2026-12-08T21:16:14,train,classification,gbt,1 worker,1,269189,64.02
+2026-12-08T21:20:09,predict,classification,"rf,gbt",1 worker,1,256540,8.53
+2026-12-08T21:21:56,train,regression,rf,3 worker,3,40190,39.86
+2026-12-08T21:21:56,train,regression,gbt,3 worker,3,40190,44.58
+2026-12-08T21:25:21,train,classification,rf,3 worker,3,269189,65.69
+2026-12-08T21:25:21,train,classification,gbt,3 worker,3,269189,65.26
+2026-12-08T21:29:43,predict,classification,"rf,gbt",3 worker,3,256540,9.64

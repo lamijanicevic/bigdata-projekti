@@ -1,0 +1,241 @@
+{
+  "task": "classification",
+  "train_rows": 269189,
+  "test_rows": 115523,
+  "train_pct": 60,
+  "time": "2026-12-08T21:25:21",
+  "models": {
+    "rf": {
+      "path": "hdfs://namenode:9000/models/classification/rf",
+      "best_params": {
+        "maxBins": 64,
+        "maxDepth": 8,
+        "numTrees": 30
+      },
+      "validation": [
+        {
+          "params": {
+            "numTrees": 30,
+            "maxDepth": 8
+          },
+          "metric": 0.9769
+        }
+      ],
+      "test_metrics": {
+        "auc_roc": 0.978,
+        "auc_pr": 0.8434,
+        "accuracy": 0.9403,
+        "f1": 0.9448,
+        "weightedPrecision": 0.9564,
+        "weightedRecall": 0.9403,
+        "confusion_matrix": {
+          "true=1_pred=1": 12171,
+          "true=0_pred=1": 6247,
+          "true=1_pred=0": 653,
+          "true=0_pred=0": 96452
+        }
+      },
+      "train_seconds": 65.69,
+      "eval_seconds": 12.11,
+      "feature_importance": [
+        [
+          "lanes_f",
+          0.26388
+        ],
+        [
+          "has_maxspeed",
+          0.22031
+        ],
+        [
+          "maxspeed_f",
+          0.10545
+        ],
+        [
+          "surface=unknown",
+          0.09623
+        ],
+        [
+          "has_lanes",
+          0.09458
+        ],
+        [
+          "surface=asphalt",
+          0.08203
+        ],
+        [
+          "year",
+          0.04969
+        ],
+        [
+          "oneway",
+          0.01533
+        ],
+        [
+          "has_name",
+          0.01323
+        ],
+        [
+          "version",
+          0.01249
+        ],
+        [
+          "surface=unpaved",
+          0.0113
+        ],
+        [
+          "lat",
+          0.00877
+        ],
+        [
+          "log_length",
+          0.00745
+        ],
+        [
+          "length_m",
+          0.00611
+        ],
+        [
+          "lit",
+          0.00352
+        ],
+        [
+          "n_nodes",
+          0.00273
+        ],
+        [
+          "bridge",
+          0.00186
+        ],
+        [
+          "lon",
+          0.0018
+        ],
+        [
+          "surface=gravel",
+          0.00159
+        ],
+        [
+          "surface=paved",
+          0.00081
+        ]
+      ]
+    },
+    "gbt": {
+      "path": "hdfs://namenode:9000/models/classification/gbt",
+      "best_params": {
+        "maxBins": 64,
+        "maxDepth": 5,
+        "maxIter": 20,
+        "stepSize": 0.1,
+        "numTrees": 20
+      },
+      "validation": [
+        {
+          "params": {
+            "maxIter": 20,
+            "maxDepth": 5
+          },
+          "metric": 0.982
+        }
+      ],
+      "test_metrics": {
+        "auc_roc": 0.9825,
+        "auc_pr": 0.8771,
+        "accuracy": 0.9384,
+        "f1": 0.9434,
+        "weightedPrecision": 0.9567,
+        "weightedRecall": 0.9384,
+        "confusion_matrix": {
+          "true=1_pred=1": 12338,
+          "true=0_pred=1": 6625,
+          "true=1_pred=0": 486,
+          "true=0_pred=0": 96074
+        }
+      },
+      "train_seconds": 65.26,
+      "eval_seconds": 4.93,
+      "feature_importance": [
+        [
+          "lanes_f",
+          0.49948
+        ],
+        [
+          "surface=asphalt",
+          0.24096
+        ],
+        [
+          "maxspeed_f",
+          0.05425
+        ],
+        [
+          "lat",
+          0.04364
+        ],
+        [
+          "oneway",
+          0.04013
+        ],
+        [
+          "lon",
+          0.02769
+        ],
+        [
+          "year",
+          0.0131
+        ],
+        [
+          "bridge",
+          0.01251
+        ],
+        [
+          "version",
+          0.0123
+        ],
+        [
+          "n_nodes",
+          0.01185
+        ],
+        [
+          "length_m",
+          0.01051
+        ],
+        [
+          "has_name",
+          0.01009
+        ],
+        [
+          "has_lanes",
+          0.00867
+        ],
+        [
+          "lit",
+          0.0067
+        ],
+        [
+          "log_length",
+          0.00437
+        ],
+        [
+          "surface=unpaved",
+          0.00098
+        ],
+        [
+          "surface=paved",
+          0.00094
+        ],
+        [
+          "surface=sett",
+          0.00082
+        ],
+        [
+          "surface=unknown",
+          0.00073
+        ],
+        [
+          "surface=concrete",
+          0.0002
+        ]
+      ]
+    }
+  }
+}

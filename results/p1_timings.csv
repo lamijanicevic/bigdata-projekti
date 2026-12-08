@@ -1,0 +1,11 @@
+time,engine,tag,executors,dataset,cmd,args,seconds,result_rows
+2026-12-08T20:38:30,python,standalone,0,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",26.089,4
+2026-12-08T20:38:55,python,standalone,0,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",23.18,4
+2026-12-08T20:39:08,python,standalone,0,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",8.032,2101
+2026-12-08T20:39:20,python,standalone,0,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",5.757,2101
+2026-12-08T20:39:33,python,standalone,0,pois,filter,where=category=amenity bbox=None count_by=type sort=None,1.149,165
+2026-12-08T20:39:38,python,standalone,0,pois,filter,where=category=amenity bbox=None count_by=type sort=None,1.108,165
+2026-12-08T20:40:51,python,standalone,0,roads,stats,"where=highway=motorway|trunk|primary|secondary bbox=None attrs=maxspeed,lanes,length_m group_by=highway",43.521,4
+2026-12-08T20:41:13,python,standalone,0,buildings,stats,"where=None bbox=None attrs=levels,area_m2,height group_by=grid",5.224,2101
+2026-12-08T20:41:15,python,standalone,0,pois,filter,where=category=amenity bbox=None count_by=type sort=None,0.382,165
+2026-12-08T20:41:41,python,standalone,0,roads,filter,"where=None bbox=20.35,44.75,20.55,44.87 count_by=None sort=length_m",24.133,518751

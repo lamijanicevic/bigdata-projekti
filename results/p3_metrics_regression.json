@@ -1,0 +1,223 @@
+{
+  "task": "regression",
+  "train_rows": 40190,
+  "test_rows": 17235,
+  "train_pct": 60,
+  "time": "2026-12-08T21:21:56",
+  "models": {
+    "rf": {
+      "path": "hdfs://namenode:9000/models/regression/rf",
+      "best_params": {
+        "maxBins": 64,
+        "maxDepth": 8,
+        "numTrees": 30
+      },
+      "validation": [
+        {
+          "params": {
+            "numTrees": 30,
+            "maxDepth": 8
+          },
+          "metric": 13.3294
+        }
+      ],
+      "test_metrics": {
+        "rmse": 13.1365,
+        "mae": 10.2603,
+        "r2": 0.6675
+      },
+      "train_seconds": 39.86,
+      "eval_seconds": 6.66,
+      "feature_importance": [
+        [
+          "highway=service",
+          0.46516
+        ],
+        [
+          "lanes_f",
+          0.16242
+        ],
+        [
+          "highway=motorway_link",
+          0.06379
+        ],
+        [
+          "oneway",
+          0.03494
+        ],
+        [
+          "has_lanes",
+          0.03195
+        ],
+        [
+          "length_m",
+          0.03081
+        ],
+        [
+          "highway=primary",
+          0.02418
+        ],
+        [
+          "has_name",
+          0.02283
+        ],
+        [
+          "log_length",
+          0.02191
+        ],
+        [
+          "lat",
+          0.02073
+        ],
+        [
+          "highway=primary_link",
+          0.02059
+        ],
+        [
+          "lit",
+          0.01311
+        ],
+        [
+          "lon",
+          0.01261
+        ],
+        [
+          "bridge",
+          0.01217
+        ],
+        [
+          "version",
+          0.01096
+        ],
+        [
+          "highway=tertiary_link",
+          0.01036
+        ],
+        [
+          "year",
+          0.00881
+        ],
+        [
+          "highway=residential",
+          0.00775
+        ],
+        [
+          "surface=asphalt",
+          0.00772
+        ],
+        [
+          "highway=tertiary",
+          0.00729
+        ]
+      ]
+    },
+    "gbt": {
+      "path": "hdfs://namenode:9000/models/regression/gbt",
+      "best_params": {
+        "maxBins": 64,
+        "maxDepth": 5,
+        "maxIter": 20,
+        "stepSize": 0.1,
+        "numTrees": 20
+      },
+      "validation": [
+        {
+          "params": {
+            "maxIter": 20,
+            "maxDepth": 5
+          },
+          "metric": 13.2228
+        }
+      ],
+      "test_metrics": {
+        "rmse": 13.0351,
+        "mae": 10.1942,
+        "r2": 0.6726
+      },
+      "train_seconds": 44.58,
+      "eval_seconds": 2.89,
+      "feature_importance": [
+        [
+          "highway=service",
+          0.2611
+        ],
+        [
+          "lanes_f",
+          0.11205
+        ],
+        [
+          "length_m",
+          0.09073
+        ],
+        [
+          "lat",
+          0.07659
+        ],
+        [
+          "version",
+          0.04625
+        ],
+        [
+          "highway=motorway_link",
+          0.04425
+        ],
+        [
+          "highway=tertiary",
+          0.04395
+        ],
+        [
+          "lit",
+          0.04286
+        ],
+        [
+          "lon",
+          0.04204
+        ],
+        [
+          "n_nodes",
+          0.0373
+        ],
+        [
+          "has_name",
+          0.02834
+        ],
+        [
+          "bridge",
+          0.02344
+        ],
+        [
+          "highway=primary",
+          0.02166
+        ],
+        [
+          "log_length",
+          0.01864
+        ],
+        [
+          "highway=primary_link",
+          0.01718
+        ],
+        [
+          "highway=tertiary_link",
+          0.01668
+        ],
+        [
+          "year",
+          0.01583
+        ],
+        [
+          "highway=residential",
+          0.01316
+        ],
+        [
+          "surface=asphalt",
+          0.01143
+        ],
+        [
+          "highway=trunk",
+          0.0089
+        ]
+      ]
+    }
+  }
+}

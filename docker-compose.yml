@@ -1,0 +1,137 @@
+
+x-spark-common: &spark-common
+  build: ./docker/spark
+  image: bigdata/spark:3.5.3
+  networks: [bigdata]
+  volumes:
+    - ./:/opt/app
+    - ./data:/data
+    - ./results:/opt/results
+
+x-flink-common: &flink-common
+  build: ./docker/flink
+  image: bigdata/flink:1.18.1
+  networks: [bigdata]
+  volumes:
+    - ./:/opt/app
+    - ./data:/data
+    - ./results:/opt/results
+
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    hostname: namenode
+    environment:
+      - CLUSTER_NAME=bigdata
+    env_file: ./docker/hadoop.env
+    ports: ["9870:9870", "9000:9000"]
+    volumes:
+      - namenode:/hadoop/dfs/name
+      - ./data:/data
+    networks: [bigdata]
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    hostname: datanode
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    env_file: ./docker/hadoop.env
+    volumes:
+      - datanode:/hadoop/dfs/data
+    depends_on: [namenode]
+    networks: [bigdata]
+
+  spark-master:
+    <<: *spark-common
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports: ["8080:8080", "7077:7077", "4040:4040"]
+
+  spark-worker:
+    <<: *spark-common
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077"]
+    environment:
+      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}
+      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-1g}
+    depends_on: [spark-master]
+
+  submit:
+    <<: *spark-common
+    hostname: spark-submit
+    profiles: ["tools"]
+    environment:
+      - HDFS=hdfs://namenode:9000
+      - SPARK_MASTER=spark://spark-master:7077
+    entrypoint: ["bash", "-c"]
+    command: ["echo 'Koristi: docker compose run --rm submit \"spark-submit ...\"'"]
+
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: kafka
+    hostname: kafka
+    ports: ["9094:9094"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 4
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_HEAP_OPTS: "-Xmx512m -Xms512m"
+    networks: [bigdata]
+
+  flink-jobmanager:
+    <<: *flink-common
+    container_name: flink-jobmanager
+    hostname: flink-jobmanager
+    command: jobmanager
+    ports: ["8081:8081"]
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-jobmanager
+        parallelism.default: 2
+        rest.flamegraph.enabled: true
+
+  flink-taskmanager:
+    <<: *flink-common
+    command: taskmanager
+    depends_on: [flink-jobmanager]
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        taskmanager.memory.process.size: 1280m
+        parallelism.default: 2
+
+  flink-client:
+    <<: *flink-common
+    profiles: ["tools"]
+    entrypoint: ["bash", "-c"]
+    command: ["echo 'Koristi: docker compose run --rm flink-client \"flink run ...\"'"]
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: flink-jobmanager
+        rest.address: flink-jobmanager
+
+networks:
+  bigdata:
+    name: bigdata
+
+volumes:
+  namenode:
+  datanode:

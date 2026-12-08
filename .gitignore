@@ -1,0 +1,22 @@
+# veliki ulazni podaci (preuzimaju se i prave skriptama, vidi README)
+data/
+
+# rezultati: čuvaju se grafici, mape, merenja i metrike; sirovi izlazi su veliki
+results/*
+!results/.gitkeep
+!results/*.png
+!results/*.csv
+!results/*.json
+!results/p2_map.html
+!results/p3_plots/
+!results/p1_grid_buildings/
+
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+*.crc
